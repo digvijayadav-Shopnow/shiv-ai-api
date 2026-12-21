@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Shiv AI — your personal AI assistant for study, business, finance and everyday productivity.">
+  <title>Shiv AI — Personal Assistant</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Shiv AI home">
+        <span class="brand-mark">S</span><span><strong>Shiv AI</strong><small>PERSONAL ASSISTANT</small></span>
+      </a>
+      <button class="new-chat" id="newChatBtn">＋ <span>New chat</span></button>
+      <nav class="nav">
+        <button class="nav-item active" data-view="chat"><span>◈</span> AI Assistant</button>
+        <button class="nav-item" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-view="tasks"><span>✓</span> My Tasks</button>
+        <button class="nav-item" data-view="notes"><span>▤</span> Notes</button>
+      </nav>
+      <div class="side-section">
+        <p class="side-label">QUICK TOOLS</p>
+        <button class="quick-link" data-prompt="Help me create a focused study plan for today.">🎓 <span>Study planner</span></button>
+        <button class="quick-link" data-prompt="Help me plan and grow my small business.">💼 <span>Business coach</span></button>
+        <button class="quick-link" data-prompt="Explain this finance topic with a simple example.">📊 <span>Finance helper</span></button>
+        <button class="quick-link" data-prompt="Summarise the latest RBI and NHB regulatory updates. If you cannot browse, tell me what source to check.">📰 <span>Regulatory research</span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="green-dot"></span><span>Private by design<small>Your API key stays on the server.</small></span></div>
+        <button class="settings-link" id="settingsBtn">⚙ Settings & setup</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="top-title"><span class="status-dot"></span><span id="topTitle">AI Assistant</span></div>
+        <div class="top-actions"><span class="model-pill">GEMINI AI</span><button class="avatar" title="Shiv AI">S</button></div>
+      </header>
+
+      <section class="view active" id="chatView">
+        <div class="chat-wrap">
+          <div class="welcome" id="welcome">
+            <div class="hero-orb"><span>✦</span></div>
+            <p class="eyebrow">YOUR PERSONAL AI COMPANION</p>
+            <h1>What can I help you<br><em>get done today?</em></h1>
+            <p class="welcome-sub">Ask questions, plan your goals, learn new things and move your work forward.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="Create a realistic 3-hour CA Intermediate study plan for today.">🎓 <span><b>Plan my study</b><small>Build today's study targets</small></span></button>
+              <button class="suggestion" data-prompt="Help me make a simple business growth plan with clear daily actions.">🚀 <span><b>Grow my business</b><small>Ideas and action plans</small></span></button>
+              <button class="suggestion" data-prompt="Explain a difficult finance concept in simple language with an example.">📈 <span><b>Understand finance</b><small>Learn with examples</small></span></button>
+              <button class="suggestion" data-prompt="Help me organise my day and prioritise my tasks.">☀️ <span><b>Organise my day</b><small>Priorities and productivity</small></span></button>
+            </div>
+          </div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <div class="composer-area">
+            <div class="composer">
+              <textarea id="promptInput" rows="1" placeholder="Message Shiv AI..." aria-label="Message Shiv AI"></textarea>
+              <div class="composer-bottom"><span class="hint">Enter to send · Shift + Enter for a new line</span><div class="composer-actions"><button class="icon-btn voice-btn" id="voiceBtn" title="Use voice input" aria-label="Voice input">🎙</button><button class="send-btn" id="sendBtn" aria-label="Send message">↑</button></div></div>
+            </div>
+            <p class="disclaimer">Shiv AI can make mistakes. Verify important financial, legal and medical information.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="dashboardView">
+        <div class="page-content">
+          <p class="eyebrow">YOUR SPACE</p><h1>Good to see you.</h1><p class="page-sub" id="todayLabel">Make today count. One step at a time.</p>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon">✓</span><small>TASKS COMPLETED</small><strong id="completedCount">0</strong><span class="stat-foot">Keep building momentum</span></article>
+            <article class="stat-card"><span class="stat-icon">◷</span><small>TASKS TO DO</small><strong id="pendingCount">0</strong><span class="stat-foot">Your next small win</span></article>
+            <article class="stat-card"><span class="stat-icon">▤</span><small>SAVED NOTES</small><strong id="notesCount">0</strong><span class="stat-foot">Ideas worth keeping</span></article>
+          </div>
+          <div class="dashboard-grid"><article class="panel"><div class="panel-head"><div><h3>Today's focus</h3><p>Choose your most important next action.</p></div><button class="text-btn" data-go="tasks">View tasks →</button></div><div id="dashboardTasks" class="dashboard-tasks empty-state">No tasks yet. Add one in My Tasks.</div></article><article class="panel quote-panel"><span class="quote-mark">“</span><h3>Progress over perfection.</h3><p>Small, consistent actions create meaningful change.</p><button class="outline-btn" data-go="chat">Talk to Shiv AI →</button></article></div>
+        </div>
+      </section>
+
+      <section class="view" id="tasksView">
+        <div class="page-content narrow"><p class="eyebrow">STAY ON TRACK</p><h1>My Tasks</h1><p class="page-sub">Capture it, prioritise it, get it done.</p>
+          <form class="add-form" id="taskForm"><input id="taskInput" maxlength="120" placeholder="Add a task..." required><button class="primary-btn">＋ Add task</button></form>
+          <div class="task-toolbar"><span id="taskSummary">0 tasks</span><button class="text-btn" id="clearDoneBtn">Clear completed</button></div><div id="taskList" class="task-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="notesView">
+        <div class="page-content narrow"><p class="eyebrow">YOUR THINKING SPACE</p><h1>Notes</h1><p class="page-sub">Save ideas, reminders and useful information on this device.</p>
+          <form class="note-form" id="noteForm"><input id="noteTitle" maxlength="80" placeholder="Note title" required><textarea id="noteBody" rows="4" placeholder="Write your note..." required></textarea><button class="primary-btn">Save note</button></form>
+          <div id="notesList" class="notes-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <div class="dialog-head"><div><p class="eyebrow">CONFIGURATION</p><h2>Set up Shiv AI</h2></div><button class="icon-btn" id="closeSettings" aria-label="Close">✕</button></div>
+    <p class="dialog-copy">Connect the secure Cloudflare Worker endpoint after deploying it. Never paste your Gemini API key into this website or GitHub.</p>
+    <label for="apiEndpoint">Cloudflare Worker URL</label><input id="apiEndpoint" type="url" placeholder="https://shiv-ai-api.yourname.workers.dev">
+    <div class="dialog-actions"><button class="outline-btn" id="testConnection">Test connection</button><button class="primary-btn" id="saveSettings">Save settings</button></div>
+    <p id="connectionStatus" class="connection-status" role="status"></p>
+    <div class="setup-help"><b>Quick setup</b><ol><li>Deploy the <code>worker</code> folder to Cloudflare Workers.</li><li>Add <code>GEMINI_API_KEY</code> as a Worker secret.</li><li>Copy the Worker URL above and save.</li></ol></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
